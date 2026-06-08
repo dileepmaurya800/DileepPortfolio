@@ -1,47 +1,83 @@
-const ArrowIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="24"
-    height="24"
-    stroke="currentColor"
-    strokeWidth="2"
-    fill="none"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <line x1="5" y1="12" x2="19" y2="12"></line>
-    <polyline points="12 5 19 12 12 19"></polyline>
-  </svg>
-);
+"use client";
 
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { FxText } from "./Reveal";
+
+/**
+ * Hero section. The mountain gif sits behind the copy and reacts to the
+ * pointer: moving the mouse left/right (and up/down) shifts the gif in the
+ * same direction for a parallax/peek effect. Falls back to a subtle
+ * device-orientation tilt is not added to keep things simple and robust.
+ */
 export default function Hero() {
+  const bgRef = useRef(null);
+
+  useEffect(() => {
+    const bg = bgRef.current;
+    if (!bg) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let raf;
+
+    const MAX = 28; // px of travel
+
+    const onMove = (e) => {
+      // -1 .. 1 relative to viewport centre
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      targetX = nx * MAX;
+      targetY = ny * (MAX * 0.5);
+    };
+
+    const loop = () => {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      bg.style.transform = `translate3d(${curX}px, ${curY}px, 0) scale(1.08)`;
+      raf = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener("mousemove", onMove);
+    loop();
+
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section id="hero">
-      <div className="section-wrapper">
-        <div className="section-header">
-          <div className="container">
-            <div className="row">
-              <div className="col-12 wrapper">
-                <h2 className="hero-title">
-                  <strong style={{ color: "#31CD9D" }}>#1</strong> Video Game
-                  Marketing Agency
-                </h2>
-                <p className="hero-text">
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ea
-                  soluta molestiae maiores.
-                </p>
-                <a href="#contact">
-                  <button className="hero-cta">
-                    Get started{" "}
-                    <span>
-                      <ArrowIcon />
-                    </span>
-                  </button>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section className="hero" id="home">
+      <div className="hero-bg" ref={bgRef} aria-hidden="true">
+        <Image
+          src="/hero-gif.gif"
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+
+      <div className="hero-container hero-content">
+        <p className="hero-eyebrow">Where Markets Connect with Precision.</p>
+        <h1 className="heading-hero hero-title">
+          <FxText text="Powering Global Trade." stagger={90} />
+        </h1>
+        <p className="hero-sectors">
+          Oil &amp; Gas &nbsp;·&nbsp; Industrial Goods &nbsp;·&nbsp; Energy
+          &nbsp;·&nbsp; FMCG
+        </p>
+      </div>
+
+      <div className="hero-scroll" aria-hidden="true">
+        <span className="line" />
+        Scroll
       </div>
     </section>
   );

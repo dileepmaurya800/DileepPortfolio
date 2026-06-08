@@ -1,18 +1,30 @@
-import Background from "../components/Background";
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import Services from "../components/Services";
-import Contact from "../components/Contact";
-import Footer from "../components/Footer";
+import Cursor from "@/components/Cursor";
+import Navbar from "@/components/Navbar";
+import DotNav from "@/components/DotNav";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Services from "@/components/Services";
+import Sectors from "@/components/Sectors";
+import Process from "@/components/Process";
+import Sustainability from "@/components/Sustainability";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <Background />
+      <Cursor />
       <Navbar />
-      <Hero />
-      <Services />
-      <Contact />
+      <DotNav />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Sectors />
+        <Process />
+        <Sustainability />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

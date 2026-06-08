@@ -1,57 +1,56 @@
+const NAV = [
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "sectors", label: "Sectors" },
+  { id: "process", label: "Process" },
+  { id: "sustainability", label: "Sustainability" },
+  { id: "contact", label: "Contact" },
+];
+
+const OFFICES = [
+  { label: "Dubai", href: "mailto:info@twenty1global.com" },
+  { label: "Geneva", href: "mailto:geneva@twenty1global.com" },
+  { label: "Singapore", href: "mailto:singapore@twenty1global.com" },
+];
+
 export default function Footer() {
+  const year = 2026;
   return (
-    <section id="footer">
-      <div className="section-wrapper">
-        <div className="info">
-          <div className="container">
-            <div className="row">
-              <div className="col-12 col-lg-4">
-                <div className="info-header logo">
-                  <h2>LOGO</h2>
-                </div>
-                <div className="info-content">
-                  <p>
-                    Time is the essence in modern games: low ping, short reaction
-                    time, lightning-fast download &amp; upload speed, you name it.
-                    Here at GamerSEO, with our hand-crafted SEO services, our
-                    marketing teams sell you time. Keep in touch, and see the exact
-                    benefits of working with us.
-                  </p>
-                </div>
-              </div>
-              <div className="col-12 col-lg-4 d-lg-flex justify-content-lg-center">
-                <div className="wrapper">
-                  <div className="info-header d-flex flex-column justify-content-end align-items-center align-items-lg-start">
-                    <div className="title">Useful Links</div>
-                  </div>
-                  <div className="info-content links">
-                    <div className="text-item">
-                      <a href="#services" style={{ color: "white" }}>
-                        Services
-                      </a>
-                    </div>
-                    <div className="text-item">
-                      <a href="#" style={{ color: "white" }}>
-                        Buy article
-                      </a>
-                    </div>
-                    <div className="text-item">
-                      <a href="#contact" style={{ color: "white" }}>
-                        Contact
-                      </a>
-                    </div>
-                    <div className="text-item pb-0">
-                      <a href="#" style={{ color: "white" }}>
-                        Blog
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <footer className="site-footer">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <a href="#home" className="nav-logo">
+            TWENTY1GLOBAL
+          </a>
+          <p>Powering global trade where markets connect with precision.</p>
+        </div>
+
+        <div className="footer-nav">
+          <div className="footer-col">
+            <h4>Navigate</h4>
+            {NAV.map((n) => (
+              <a key={n.id} href={`#${n.id}`}>
+                {n.label}
+              </a>
+            ))}
+          </div>
+          <div className="footer-col">
+            <h4>Offices</h4>
+            {OFFICES.map((o) => (
+              <a key={o.label} href={o.href}>
+                {o.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
-    </section>
+
+      <div className="footer-bottom">
+        <span>
+          © {year} Twenty1Global Trading — All rights reserved.
+        </span>
+        <span>Oil &amp; Gas · Industrial Goods · Energy · FMCG</span>
+      </div>
+    </footer>
   );
 }
